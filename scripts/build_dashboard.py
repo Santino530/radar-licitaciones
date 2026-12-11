@@ -1240,7 +1240,7 @@ PLANTILLA = r"""<title>Licitaciones de Neumáticos</title>
   var ZONA_LABEL = {
     objetivo: "Zona objetivo", volumen_alto: "Volumen alto", fuera: "Fuera de zona"
   };
-  var FUENTE_LABEL = { sibom: "SIBOM", pbac: "PBAC", bac: "BAC · CABA", comprar: "COMPR.AR · Nación", corredores: "Corredores Viales", municipio: "Web municipal" };
+  var FUENTE_LABEL = { sibom: "SIBOM", pbac: "PBAC", bac: "BAC · CABA", comprar: "COMPR.AR · Nación", corredores: "Corredores Viales", ceamse: "CEAMSE", municipio: "Web municipal" };
 
   var GRUPO_DE_TAB = { vigentes: "vigente", cerradas: "cerrada" };
   var TABS_VALIDAS = { vigentes: 1, cerradas: 1 };
@@ -1807,7 +1807,7 @@ PLANTILLA = r"""<title>Licitaciones de Neumáticos</title>
       "municipal compartido); el Estado provincial —ministerios, Vialidad, hospitales, " +
       "organismos y municipios adheridos— vía PBAC; la Ciudad de Buenos Aires vía BAC; " +
       "el Estado nacional —ministerios, Fuerzas Armadas, Parques Nacionales, hospitales " +
-      "y universidades— vía COMPR.AR; y Corredores Viales S.A.";
+      "y universidades— vía COMPR.AR; Corredores Viales S.A. y CEAMSE.";
     document.getElementById("pie").textContent =
       "Radar de Licitaciones · proyecto interno · datos de fuentes oficiales del Estado.";
   }

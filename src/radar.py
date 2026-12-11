@@ -47,6 +47,7 @@ CAMPOS_HIST = CAMPOS + ["ultima_vez_visto"]
 
 sys.path.insert(0, HERE)
 import bac_mvp  # noqa: E402
+import ceamse_mvp  # noqa: E402
 import comprar_mvp  # noqa: E402
 import corredores_mvp  # noqa: E402
 import municipios_web_mvp  # noqa: E402
@@ -126,6 +127,27 @@ def de_corredores(incluir_ruido):
         "corredores", "https://corredoresvialessa.com.ar/licitaciones")
 
 
+def de_ceamse(incluir_ruido):
+    # CEAMSE: el listado trae fecha de PUBLICACION (no de apertura); la apertura
+    # se ve en la ficha de cada licitacion (url).
+    for r in ceamse_mvp.recolectar(incluir_ruido=incluir_ruido, verbose=True):
+        yield {
+            "fuente": "ceamse",
+            "id_origen": r["url"],
+            "comprador": r["unidad_ejecutora"],
+            "objeto": f"{r['tipo']} Nro. {r['nro_proceso']}",
+            "tipo": r["tipo"],
+            "fecha_publicacion": r["fecha_publicacion"],
+            "fecha_apertura": r["fecha_apertura"],
+            "estado": r["estado"],
+            "categoria_zona": "",
+            "es_ruido": "si" if r["es_ruido"] else "no",
+            "keywords": r["keywords_match"],
+            "url": r["url"],
+            "fragmento": r["nombre"],
+        }
+
+
 def de_municipios(incluir_ruido):
     # Webs propias de los municipios donde ya somos proveedores (Lanus, San Isidro).
     # El N° de proceso se repite entre llamados (1er/2do llamado), asi que la
@@ -151,7 +173,7 @@ def de_municipios(incluir_ruido):
 
 CONECTORES = {"sibom": de_sibom, "pbac": de_pbac, "bac": de_bac,
               "comprar": de_comprar, "corredores": de_corredores,
-              "municipio": de_municipios}
+              "ceamse": de_ceamse, "municipio": de_municipios}
 
 
 def reclasificar(row):
@@ -165,7 +187,7 @@ def reclasificar(row):
         est = sibom_mvp.detectar_estado(texto)
         if est:
             row["estado"] = est
-    elif row.get("fuente") in ("pbac", "bac", "comprar", "corredores", "municipio"):
+    elif row.get("fuente") in ("pbac", "bac", "comprar", "corredores", "ceamse", "municipio"):
         row["es_ruido"] = "si" if pbac_mvp.es_ruido(texto) else "no"
 
 

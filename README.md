@@ -51,6 +51,14 @@ organismos del sector estatal argentino (foco AMBA + Provincia de Buenos Aires).
    GitHub Pages: `https://santino530.github.io/radar-licitaciones/`. Se regenera y
    publica en cada corrida del motor.
 
+## Datos privados
+
+Este repo y su panel son públicos. Los mails, teléfonos, números de proveedor y notas de
+cómo compra cada municipio o empresa están en el repo privado `empresa-neumaticos`
+(`Licitaciones/datos-radar/`). Acá quedan solo las columnas que usa el panel: en
+`contactos_compras.csv` el link de compras, en `municipios_inscriptos.csv` el municipio y dónde
+mirar, y en `fuentes_objetivo.csv` las filas de portales privados sin notas.
+
 ## Estructura
 
 ```text

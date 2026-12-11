@@ -21,6 +21,9 @@ organismos del sector estatal argentino (foco AMBA + Provincia de Buenos Aires).
      administra las rutas nacionales concesionadas. Licita por su cuenta (no entra
      por COMPR.AR) y compra neumáticos y cubiertas para su flota vial. Usa la misma
      API JSON pública que su web de licitaciones.
+   - `src/ceamse_mvp.py` — CEAMSE (rellenos sanitarios del AMBA): lee el listado público
+     de licitaciones (www.ceamse.gov.ar, categoría licitaciones-publicas) y filtra por
+     neumáticos / cubiertas / rodados; para lo reciente mira también la ficha.
    - `src/municipios_web_mvp.py` — webs propias de municipios donde ya somos
      proveedores y que publican sus licitaciones ahí: **Lanús** (Documentos
      oficiales → Licitaciones Públicas/Privadas del año; Lanús no está en SIBOM) y
@@ -70,6 +73,7 @@ src/
   bac_mvp.py      conector BAC
   comprar_mvp.py  conector COMPR.AR (Nación)
   corredores_mvp.py  conector Corredores Viales S.A.
+  ceamse_mvp.py  conector CEAMSE (licitaciones publicas)
   municipios_web_mvp.py  conector webs municipales (Lanús, San Isidro, Avellaneda, F. Varela, Berazategui)
 scripts/build_dashboard.py    arma el panel HTML desde los CSV
 data/

@@ -134,7 +134,7 @@ def armar_mail(filas, hoy):
     asunto = (f"Radar: {n} licitación nueva" if n == 1
               else f"Radar: {n} licitaciones nuevas") + " de neumáticos"
     fuente_lbl = {"sibom": "SIBOM", "pbac": "PBAC", "bac": "BAC (CABA)",
-                  "comprar": "COMPR.AR (Nación)", "corredores": "Corredores Viales",
+                  "comprar": "COMPR.AR (Nación)", "corredores": "Corredores Viales", "ceamse": "CEAMSE",
                   "municipio": "Web municipal"}
     txt = [asunto, ""]
     items = []

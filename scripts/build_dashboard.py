@@ -309,6 +309,16 @@ def _estado_alta(estado, requiere_cuenta):
     return "pendiente"
 
 
+# Campos que pueden salir en la pagina publica (GitHub Pages).
+CAMPOS_INSCRIPTO_PUBLICOS = ("empresa", "estado", "inscripto_desde", "donde_mirar")
+ESTADO_ALTA_PUBLICO = {
+    "aprobada": "alta aprobada",
+    "enviada": "solicitud enviada",
+    "pendiente": "alta pendiente",
+    "no_requiere": "no pide alta previa",
+}
+
+
 def cargar_portales_privados():
     """Filas de data/fuentes_objetivo.csv con conector privada_portal (solo lectura)."""
     path = os.path.join(DATA, "fuentes_objetivo.csv")
@@ -322,17 +332,18 @@ def cargar_portales_privados():
             estado_txt = (r.get("estado_verificacion") or "").strip()
             requiere = (r.get("requiere_cuenta_para_ver") or "").strip()
             m_fecha = ESTADO_ALTA_RE.search(estado_txt)
-            m_prov = PROVEEDOR_RE.search(estado_txt)
             out.append({
                 "empresa": (r.get("municipio_u_organismo") or "").strip(),
                 "portal": (r.get("fuente") or "").strip(),
                 "url": (r.get("url") or "").strip(),
                 "pide_usuario": requiere.lower().startswith("si"),
                 "estado": _estado_alta(estado_txt, requiere),
-                "estado_txt": estado_txt,
+                # Pagina publica: sin numero de proveedor, solicitudes, casos ni
+                # notas (traen nombres de personas de Compras).
+                "estado_txt": ESTADO_ALTA_PUBLICO.get(_estado_alta(estado_txt, requiere), ""),
                 "fecha": m_fecha.group(1) if m_fecha else "",
-                "nro_proveedor": m_prov.group(1) if m_prov else "",
-                "notas": _sin_mails(r.get("notas") or ""),
+                "nro_proveedor": "",
+                "notas": "",
             })
     orden = {"aprobada": 0, "enviada": 1, "pendiente": 2, "no_requiere": 3}
     out.sort(key=lambda x: (orden[x["estado"]], x["empresa"].lower()))
@@ -384,9 +395,11 @@ def cargar_inscriptos():
             k = _clave_comprador(r.get("municipio"))
             if not k:
                 continue
-            out[k] = {c: (r.get(c) or "").strip() for c in (
-                "empresa", "estado", "nro_proveedor", "inscripto_desde",
-                "como_compran", "donde_mirar", "contacto", "notas")}
+            # La pagina es publica: solo van datos que no identifican personas
+            # ni cuentas (sin numero de proveedor, notas, nombres ni claves).
+            out[k] = {c: (r.get(c) or "").strip() if c in CAMPOS_INSCRIPTO_PUBLICOS else ""
+                      for c in ("empresa", "estado", "nro_proveedor", "inscripto_desde",
+                                "como_compran", "donde_mirar", "contacto", "notas")}
     return out
 
 

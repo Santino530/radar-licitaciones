@@ -55,8 +55,10 @@ RUIDO_PANEL = [
     (r"camaras? (frigorific|trampa|de (video|seguridad|vigilancia|fotos?)|fotografic|"
      r"trasera|de retroceso|submarin|termografic|ip\b)", "cámara que no es de neumático"),
     (r"(cubiertas? de (tejas?|techo|chapa|maniobra)|madera.*cubierta|"
-     r"reparacion integral de cubierta|cubierta del edificio|impermeabiliz)",
-     "cubierta de techo / edificio / buque, no de neumático"),
+     r"reparacion integral de cubierta|cubierta del edificio|impermeabiliz|"
+     r"cubiertas? (de|del) (buque|barco|embarcacion|lancha|remolcador|patrullero)|"
+     r"cocheras?[^.]{0,25}\bcubiertas?)",
+     "cubierta de techo / edificio / buque / cochera, no de neumático"),
     (r"(\bups\b|telepuerto|satelital|bancos? de baterias|baterias? de litio|"
      r"grupo electrogeno|generador|panel(es)? solar)", "batería que no es de vehículo"),
     (r"solicitud de habilitacion", "habilitación comercial, no es una compra"),

@@ -86,6 +86,15 @@ RUIDO_PATRONES = [
     "bote inflable", "gomon", "gomones", "semirrigido", "zodiac",   # embarcaciones
     "cubierta de techo", "cubierta metalica", "cubierta de chapa",
     "cubierta vegetal", "cubierta cenital",                        # techos / superficies
+    "cubierta de tejas", "cubiertas de tejas", "cubierta del edificio",
+    "reparacion integral de cubierta",
+    "cubierta del buque", "cubierta de buque", "cubierta de la embarcacion",
+    "cocheras",                                                    # alquiler de cocheras cubiertas
+    "correo neumatico",                                            # tubos de correo de hospitales
+    # plurales que los patrones de arriba (en singular) no agarran
+    "camaras de frio", "camaras frigorif", "camaras digitales", "cctv",
+    "bancos de baterias", "baterias (pilas)", "pilas alcalinas",
+    "telepuerto", "satelital", "nicd", "ni-cd",                    # baterias de equipos, no de vehiculos
 ]
 
 

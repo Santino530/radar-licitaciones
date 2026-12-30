@@ -189,7 +189,7 @@ def cargar_radar(contactos=None, inscriptos=None, uoc=None):
             # referencia secundaria: si el texto principal es el fragmento, mostramos
             # el "objeto" (la cita del boletin / el nro de proceso) como referencia.
             ref = objeto if fragmento else ""
-            if not ref and fuente in ("pbac", "bac", "comprar", "corredores"):
+            if not ref and fuente in ("pbac", "bac", "comprar", "corredores", "nasa"):
                 ref = f"Proceso {id_origen}"
 
             kws = [k.strip() for k in (r.get("keywords") or "").split(",") if k.strip()]
@@ -397,14 +397,14 @@ def buscar_contacto(comprador, fuente, contactos):
     general del portal, NO se intenta adivinar por el nombre."""
     if not contactos:
         return None
-    if fuente in ("pbac", "bac", "comprar", "corredores"):
+    if fuente in ("pbac", "bac", "comprar", "corredores", "nasa"):
         return contactos.get(fuente)
     k = _clave_comprador(comprador)
     if k in contactos:
         return contactos[k]
     # match parcial solo para SIBOM (nombre de municipio con/sin acento, "de", etc.)
     for ck, cv in contactos.items():
-        if ck in ("pbac", "bac", "comprar", "corredores"):
+        if ck in ("pbac", "bac", "comprar", "corredores", "nasa"):
             continue
         if ck and (ck in k or k in ck) and len(ck) > 4:
             return cv
@@ -1240,7 +1240,7 @@ PLANTILLA = r"""<title>Licitaciones de Neumáticos</title>
   var ZONA_LABEL = {
     objetivo: "Zona objetivo", volumen_alto: "Volumen alto", fuera: "Fuera de zona"
   };
-  var FUENTE_LABEL = { sibom: "SIBOM", pbac: "PBAC", bac: "BAC · CABA", comprar: "COMPR.AR · Nación", corredores: "Corredores Viales", municipio: "Web municipal" };
+  var FUENTE_LABEL = { sibom: "SIBOM", pbac: "PBAC", bac: "BAC · CABA", comprar: "COMPR.AR · Nación", corredores: "Corredores Viales", nasa: "Nucleoeléctrica", municipio: "Web municipal" };
 
   var GRUPO_DE_TAB = { vigentes: "vigente", cerradas: "cerrada" };
   var TABS_VALIDAS = { vigentes: 1, cerradas: 1 };
@@ -1807,7 +1807,7 @@ PLANTILLA = r"""<title>Licitaciones de Neumáticos</title>
       "municipal compartido); el Estado provincial —ministerios, Vialidad, hospitales, " +
       "organismos y municipios adheridos— vía PBAC; la Ciudad de Buenos Aires vía BAC; " +
       "el Estado nacional —ministerios, Fuerzas Armadas, Parques Nacionales, hospitales " +
-      "y universidades— vía COMPR.AR; y Corredores Viales S.A.";
+      "y universidades— vía COMPR.AR; Corredores Viales S.A.; y Nucleoeléctrica Argentina.";
     document.getElementById("pie").textContent =
       "Radar de Licitaciones · proyecto interno · datos de fuentes oficiales del Estado.";
   }

@@ -50,6 +50,7 @@ import bac_mvp  # noqa: E402
 import comprar_mvp  # noqa: E402
 import corredores_mvp  # noqa: E402
 import municipios_web_mvp  # noqa: E402
+import nasa_mvp  # noqa: E402
 import pbac_mvp  # noqa: E402
 import sibom_mvp  # noqa: E402
 
@@ -126,6 +127,12 @@ def de_corredores(incluir_ruido):
         "corredores", "https://corredoresvialessa.com.ar/licitaciones")
 
 
+def de_nasa(incluir_ruido):
+    yield from _filas_comprar(
+        nasa_mvp.recolectar(incluir_ruido=incluir_ruido, verbose=True),
+        "nasa", nasa_mvp.URL)
+
+
 def de_municipios(incluir_ruido):
     # Webs propias de municipios (Lanus, San Isidro, Avellaneda, Florencio Varela,
     # Berazategui). El N° de proceso se repite entre llamados (1er/2do llamado) y
@@ -151,7 +158,7 @@ def de_municipios(incluir_ruido):
 
 CONECTORES = {"sibom": de_sibom, "pbac": de_pbac, "bac": de_bac,
               "comprar": de_comprar, "corredores": de_corredores,
-              "municipio": de_municipios}
+              "municipio": de_municipios, "nasa": de_nasa}
 
 
 def reclasificar(row):
@@ -165,6 +172,8 @@ def reclasificar(row):
         est = sibom_mvp.detectar_estado(texto)
         if est:
             row["estado"] = est
+    elif row.get("fuente") == "nasa":
+        row["es_ruido"] = "si" if nasa_mvp.es_ruido(texto) else "no"
     elif row.get("fuente") in ("pbac", "bac", "comprar", "corredores", "municipio"):
         row["es_ruido"] = "si" if pbac_mvp.es_ruido(texto) else "no"
 

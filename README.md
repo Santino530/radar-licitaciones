@@ -21,6 +21,10 @@ organismos del sector estatal argentino (foco AMBA + Provincia de Buenos Aires).
      administra las rutas nacionales concesionadas. Licita por su cuenta (no entra
      por COMPR.AR) y compra neumáticos y cubiertas para su flota vial. Usa la misma
      API JSON pública que su web de licitaciones.
+   - `src/nasa_mvp.py` — Nucleoeléctrica Argentina (NA-SA): Sede Central, Atucha y
+     Embalse. Licita en su propio portal; la lista de contrataciones vigentes es
+     pública, el detalle y la oferta piden usuario. Suma palabras de vehículos porque
+     los títulos son muy cortos ("INSUMOS PARA VEHICULOS").
    - `src/municipios_web_mvp.py` — webs propias de municipios donde ya somos
      proveedores y que publican sus licitaciones ahí: **Lanús** (Documentos
      oficiales → Licitaciones Públicas/Privadas del año; Lanús no está en SIBOM) y
@@ -70,6 +74,7 @@ src/
   bac_mvp.py      conector BAC
   comprar_mvp.py  conector COMPR.AR (Nación)
   corredores_mvp.py  conector Corredores Viales S.A.
+  nasa_mvp.py     conector Nucleoeléctrica Argentina
   municipios_web_mvp.py  conector webs municipales (Lanús, San Isidro, Avellaneda, F. Varela, Berazategui)
 scripts/build_dashboard.py    arma el panel HTML desde los CSV
 data/

@@ -27,7 +27,7 @@ agregador,Licita Ya (comercial),Nacional/provincial/municipal,https://www.licita
 privada_portal,Mercado Central de Buenos Aires - Contrataciones directas,"Mercado Central (ente público, venta mayorista)",https://mercadocentral.gob.ar/licitaciones-y-contrataciones/contrataciones-directas,no,Revisar a mano seguido (se podría scrapear el listado HTML),indicado por el comprador 16/11/2026,
 privada_portal,Edenor - Portal de proveedores (Oracle),Edenor,http://autoregistrodeproveedores.edenor.com,si,Manual: ver licitaciones vigentes una vez aprobado el registro,registro aprobado 16/11/2026,
 privada_portal,YPF - SAP Ariba,YPF,https://proveedores.ypf.com/registro-para-proveedores.html,si,Manual: eventos de compra en Ariba Network,solicitud enviada 16/11/2026,
-privada_portal,Nucleoeléctrica Argentina - Portal de proveedores,Nucleoeléctrica Argentina (NA-SA),https://na-sa.com.ar/proveedores,si,Manual: sección Contrataciones vigentes,alta pendiente,
+privada_portal,Nucleoeléctrica Argentina - Portal de proveedores,Nucleoeléctrica Argentina (NA-SA),https://na-sa.com.ar/proveedores,si,Automático: el radar lee las contrataciones vigentes (src/nasa_mvp.py); el detalle pide usuario,solicitud enviada 30/12/2026,
 privada_portal,TGS - SAP Ariba,TGS (Transportadora de Gas del Sur),https://www.tgs.com.ar/proveedores,si,Manual: registro en Ariba,alta pendiente,
 privada_portal,Pluspetrol - SAP Ariba,Pluspetrol,http://pluspetrol.sourcing.ariba.com/ad/selfRegistration,si,Manual: autorregistro en Ariba,alta pendiente,
 privada_portal,POSCO Argentina - Plataforma de compras,POSCO Argentina,https://procurement.poscoargentina.com/procurement/supplier-signup,si,Manual: solicitar acceso como proveedor nuevo,alta pendiente,
